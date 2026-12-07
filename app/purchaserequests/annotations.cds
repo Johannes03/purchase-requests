@@ -20,6 +20,10 @@ annotate service.PurchaseRequests with @(
         },
     },
 
+    // Hide Edit/Delete for final statuses (backend also rejects them, see assertOpen)
+    UI.UpdateHidden              : ($self.status.code <> 'OPEN'),
+    UI.DeleteHidden              : ($self.status.code <> 'OPEN'),
+
     // List report: filter bar
     UI.SelectionFields           : [
         status_code,
@@ -148,13 +152,23 @@ annotate service.PurchaseRequests with @(
                 @Common.ValueListWithFixedValues;
 
 } actions {
-    // Reload status after the action; needed because CAP ignores $expand in action responses
-    approve @Common.SideEffects: {
-        TargetProperties: ['in/status_code'],
-        TargetEntities  : ['in/status'],
-    };
-    reject  @Common.SideEffects: {
-        TargetProperties: ['in/status_code'],
-        TargetEntities  : ['in/status'],
-    };
+    // Side effects: reload status after the action (CAP ignores $expand in action responses)
+    // OperationAvailable: enabled only for OPEN requests and not in edit mode (draft)
+    // $edmJson needed because IsActiveEntity is added by draft and unknown to the CDS compiler
+    approve @Common.SideEffects     : {
+                TargetProperties: ['in/status_code'],
+                TargetEntities  : ['in/status'],
+            }
+            @Core.OperationAvailable: {$edmJson: {$And: [
+                {$Eq: [{$Path: 'in/status_code'}, 'OPEN']},
+                {$Path: 'in/IsActiveEntity'},
+            ]}};
+    reject  @Common.SideEffects     : {
+                TargetProperties: ['in/status_code'],
+                TargetEntities  : ['in/status'],
+            }
+            @Core.OperationAvailable: {$edmJson: {$And: [
+                {$Eq: [{$Path: 'in/status_code'}, 'OPEN']},
+                {$Path: 'in/IsActiveEntity'},
+            ]}};
 };
