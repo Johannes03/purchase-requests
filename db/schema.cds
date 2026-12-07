@@ -20,6 +20,6 @@ entity PurchaseRequests : cuid, managed {
 
 // Code list: translatable texts and UI color per status
 entity StatusCodes : CodeList {
-  key code        : String(10) not null; // OPEN | APPROVED | REJECTED
+  key code        : String(10); // OPEN | APPROVED | REJECTED
       criticality : Integer;    // 1 red, 2 orange, 3 green
 }
