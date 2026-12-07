@@ -24,6 +24,15 @@ annotate service.PurchaseRequests with @(
     UI.UpdateHidden              : ($self.status.code <> 'OPEN'),
     UI.DeleteHidden              : ($self.status.code <> 'OPEN'),
 
+    // Recalculate the total when quantity or unit price changes (backend: calculateTotal)
+    Common.SideEffects #totalAmount: {
+        SourceProperties: [
+            quantity,
+            unitPrice,
+        ],
+        TargetProperties: ['totalAmount'],
+    },
+
     // List report: filter bar
     UI.SelectionFields           : [
         status_code,
