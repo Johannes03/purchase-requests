@@ -6,26 +6,20 @@ using {
   sap.common.CodeList
 } from '@sap/cds/common';
 
-/**
- * Bestellanforderung.
- * ID (cuid), createdAt/createdBy (managed) kommen aus @sap/cds/common.
- */
+// ID from cuid, createdAt/createdBy/modifiedAt/modifiedBy from managed
 entity PurchaseRequests : cuid, managed {
-  title       : String(100);
+  title       : String(100) not null;
   description : String(1000);
-  requestedBy : String(100);
-  quantity    : Integer;
-  unitPrice   : Decimal(15, 2);
-  totalAmount : Decimal(15, 2);
-  currency    : String(3) default 'EUR';
-  status      : Association to StatusCodes default 'OPEN';
+  requestedBy : String(100) not null;
+  quantity    : Integer not null;
+  unitPrice   : Decimal(15, 2) not null;
+  totalAmount : Decimal(15, 2);                            // set by the backend only
+  currency    : String(3) default 'EUR' not null;
+  status      : Association to StatusCodes default 'OPEN'; // DB column: status_code
 }
 
-/**
- * Statuswerte als Codeliste: übersetzbare Texte + Criticality für die UI.
- * OPEN = 2 (Warnung, Handlungsbedarf), APPROVED = 3 (positiv), REJECTED = 1 (negativ)
- */
+// Code list: translatable texts and UI color per status
 entity StatusCodes : CodeList {
-  key code        : String(10);
-      criticality : Integer;
+  key code        : String(10) not null; // OPEN | APPROVED | REJECTED
+      criticality : Integer;    // 1 red, 2 orange, 3 green
 }
