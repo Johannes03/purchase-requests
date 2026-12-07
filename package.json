@@ -21,7 +21,8 @@
   "scripts": {
     "start": "cds-serve",
     "watch-purchaserequests": "cds watch --open purchaserequests/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "pretest": "cds-typer \"*\""
   },
   "private": true,
   "workspaces": [
