@@ -1,0 +1,4 @@
+code;name;descr;criticality
+OPEN;Open;Waiting for approval;2
+APPROVED;Approved;Request was approved;3
+REJECTED;Rejected;Request was rejected;1

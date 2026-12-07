@@ -1,0 +1,6 @@
+ID;title;description;requestedBy;quantity;unitPrice;totalAmount;currency;status_code;createdAt;createdBy;modifiedAt;modifiedBy
+a1b2c3d4-0001-4000-8000-000000000001;Laptops für neue Mitarbeiter;3 Business-Laptops für das Onboarding im Januar;Anna Schmidt;3;1249.00;3747.00;EUR;OPEN;2026-12-01T09:15:00Z;anna;2026-12-01T09:15:00Z;anna
+a1b2c3d4-0002-4000-8000-000000000002;Monitore 27 Zoll;Zweitbildschirme für das Entwicklungsteam;Max Müller;8;289.90;2319.20;EUR;OPEN;2026-12-02T10:30:00Z;max;2026-12-02T10:30:00Z;max
+a1b2c3d4-0003-4000-8000-000000000003;Druckerpapier A4;Jahresbedarf Büro, 50 Kartons;Lisa Weber;50;24.99;1249.50;EUR;APPROVED;2026-11-20T08:00:00Z;lisa;2026-11-21T14:00:00Z;alice
+a1b2c3d4-0004-4000-8000-000000000004;Ergonomische Bürostühle;Ersatz für defekte Stühle im 2. OG;Tom Becker;5;459.00;2295.00;EUR;REJECTED;2026-11-25T11:45:00Z;tom;2026-11-26T09:00:00Z;alice
+a1b2c3d4-0005-4000-8000-000000000005;USB-C Dockingstationen;Für die Laptops aus der Onboarding-Anforderung;Anna Schmidt;3;179.00;537.00;EUR;OPEN;2026-12-03T13:20:00Z;anna;2026-12-03T13:20:00Z;anna

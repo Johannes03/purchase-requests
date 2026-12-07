@@ -1,0 +1,4 @@
+locale;code;name;descr
+de;OPEN;Offen;Wartet auf Genehmigung
+de;APPROVED;Genehmigt;Anforderung wurde genehmigt
+de;REJECTED;Abgelehnt;Anforderung wurde abgelehnt
