@@ -1,9 +1,24 @@
 using PurchaseRequestService as service from '../../srv/service';
 
 // UI annotations for PurchaseRequests
-// @( ... ): entity level (list, filters, object page)
-// { ... }:  field level (labels, status display)
+// @( ... ):     entity level (list, filters, object page)
+// { ... }:      field level (labels, status display)
+// actions { }:  action behavior (UI refresh)
 annotate service.PurchaseRequests with @(
+
+    // Object page header: object type and title
+    UI.HeaderInfo                : {
+        TypeName      : '{i18n>PurchaseRequest}',
+        TypeNamePlural: '{i18n>PurchaseRequests}',
+        Title         : {
+            $Type: 'UI.DataField',
+            Value: title,
+        },
+        Description   : {
+            $Type: 'UI.DataField',
+            Value: requestedBy,
+        },
+    },
 
     // List report: filter bar
     UI.SelectionFields           : [
@@ -37,6 +52,33 @@ annotate service.PurchaseRequests with @(
             $Type      : 'UI.DataField',
             Value      : status_code,
             Criticality: status.criticality, // color from code list data
+        },
+        // Table toolbar buttons, enabled after selecting a row
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action: 'PurchaseRequestService.approve',
+            Label : '{i18n>Approve}',
+        },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action: 'PurchaseRequestService.reject',
+            Label : '{i18n>Reject}',
+        },
+    ],
+
+    // Object page: footer buttons (Determining = finishing actions)
+    UI.Identification            : [
+        {
+            $Type      : 'UI.DataFieldForAction',
+            Action     : 'PurchaseRequestService.approve',
+            Label      : '{i18n>Approve}',
+            Determining: true,
+        },
+        {
+            $Type      : 'UI.DataFieldForAction',
+            Action     : 'PurchaseRequestService.reject',
+            Label      : '{i18n>Reject}',
+            Determining: true,
         },
     ],
 
@@ -104,4 +146,15 @@ annotate service.PurchaseRequests with @(
                 @Common.Text           : status.name
                 @Common.TextArrangement: #TextOnly
                 @Common.ValueListWithFixedValues;
+
+} actions {
+    // Reload status after the action; needed because CAP ignores $expand in action responses
+    approve @Common.SideEffects: {
+        TargetProperties: ['in/status_code'],
+        TargetEntities  : ['in/status'],
+    };
+    reject  @Common.SideEffects: {
+        TargetProperties: ['in/status_code'],
+        TargetEntities  : ['in/status'],
+    };
 };
