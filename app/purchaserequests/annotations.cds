@@ -1,84 +1,107 @@
 using PurchaseRequestService as service from '../../srv/service';
+
+// UI annotations for PurchaseRequests
+// @( ... ): entity level (list, filters, object page)
+// { ... }:  field level (labels, status display)
 annotate service.PurchaseRequests with @(
-    UI.FieldGroup #GeneratedGroup : {
-        $Type : 'UI.FieldGroupType',
+
+    // List report: filter bar
+    UI.SelectionFields           : [
+        status_code,
+        requestedBy,
+    ],
+
+    // List report: table columns (description omitted to keep the table compact)
+    UI.LineItem                  : [
+        {
+            $Type: 'UI.DataField',
+            Value: title,
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: requestedBy,
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: quantity,
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: unitPrice,
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: totalAmount,
+        },
+        {
+            $Type      : 'UI.DataField',
+            Value      : status_code,
+            Criticality: status.criticality, // color from code list data
+        },
+    ],
+
+    // Object page: fields of the "General Information" section
+    UI.FieldGroup #GeneratedGroup: {
+        $Type: 'UI.FieldGroupType',
         Data : [
             {
-                $Type : 'UI.DataField',
-                Label : 'title',
-                Value : title,
+                $Type: 'UI.DataField',
+                Value: title,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'description',
-                Value : description,
+                $Type: 'UI.DataField',
+                Value: description,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'requestedBy',
-                Value : requestedBy,
+                $Type: 'UI.DataField',
+                Value: requestedBy,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'quantity',
-                Value : quantity,
+                $Type: 'UI.DataField',
+                Value: quantity,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'unitPrice',
-                Value : unitPrice,
+                $Type: 'UI.DataField',
+                Value: unitPrice,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'totalAmount',
-                Value : totalAmount,
+                $Type: 'UI.DataField',
+                Value: totalAmount,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'currency',
-                Value : currency,
+                $Type: 'UI.DataField',
+                Value: currency,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'status_code',
-                Value : status_code,
+                $Type      : 'UI.DataField',
+                Value      : status_code,
+                Criticality: status.criticality,
             },
         ],
     },
-    UI.Facets : [
-        {
-            $Type : 'UI.ReferenceFacet',
-            ID : 'GeneratedFacet1',
-            Label : 'General Information',
-            Target : '@UI.FieldGroup#GeneratedGroup',
-        },
-    ],
-    UI.LineItem : [
-        {
-            $Type : 'UI.DataField',
-            Label : 'title',
-            Value : title,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'description',
-            Value : description,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'requestedBy',
-            Value : requestedBy,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'quantity',
-            Value : quantity,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'unitPrice',
-            Value : unitPrice,
-        },
-    ],
-);
 
+    // Object page: sections, each pointing to a field group
+    UI.Facets                    : [{
+        $Type : 'UI.ReferenceFacet',
+        ID    : 'GeneratedFacet1',
+        Label : '{i18n>GeneralInformation}',
+        Target: '@UI.FieldGroup#GeneratedGroup',
+    }, ],
+
+) {
+    // Labels: defined once per field, used in list, object page and filters
+    title       @title: '{i18n>Title}';
+    description @title                 : '{i18n>Description}'
+                @UI.MultiLineText; // multi-line input
+    requestedBy @title: '{i18n>RequestedBy}';
+    quantity    @title: '{i18n>Quantity}';
+    unitPrice   @title: '{i18n>UnitPrice}';
+    totalAmount @title: '{i18n>TotalAmount}';
+    currency    @title: '{i18n>Currency}';
+
+    // Status: show the name instead of the code, filter as dropdown
+    status      @title                 : '{i18n>Status}'
+                @Common.Text           : status.name
+                @Common.TextArrangement: #TextOnly
+                @Common.ValueListWithFixedValues;
+};
