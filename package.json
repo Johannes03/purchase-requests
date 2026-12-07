@@ -5,7 +5,8 @@
     "tsx": "^4",
     "typescript": "^7.0.0",
     "@cap-js/cds-typer": ">=0.1",
-    "@cap-js/sqlite": "^3"
+    "@cap-js/sqlite": "^3",
+    "cds-plugin-ui5": "^0.17.0"
   },
   "imports": {
     "#cds-models/*": "./@cds-models/*/index.js"
@@ -17,7 +18,14 @@
     "@sap/cds": "^10"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-purchaserequests": "cds watch --open purchaserequests/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
-  "private": true
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/purchaserequests"
+  ]
 }
