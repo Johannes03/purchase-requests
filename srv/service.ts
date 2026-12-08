@@ -1,7 +1,6 @@
 import cds from '@sap/cds';
 import { PurchaseRequest, PurchaseRequests } from '#cds-models/PurchaseRequestService';
 
-// Query builders (CQL)
 const { SELECT, UPDATE } = cds.ql;
 
 // Rounded to cents; Decimals arrive as strings in OData, hence Number()
@@ -14,7 +13,6 @@ const isValidUnitPrice = (unitPrice: unknown) => Number(unitPrice) > 0;
 
 // Linked to the service in service.cds by the same file name
 export default class PurchaseRequestService extends cds.ApplicationService {
-    // Registers all handlers once at server start
     override async init() {
         // Draft: live calculation of the total while the user is typing
         this.before('PATCH', PurchaseRequests.drafts, this.calculateTotal);
@@ -32,7 +30,6 @@ export default class PurchaseRequestService extends cds.ApplicationService {
         return super.init();
     }
 
-    // Arrow functions keep `this` bound when passed as handlers
     private calculateTotal = async (req: cds.Request) => {
         // Only relevant if one of the two input fields changed
         if (!('quantity' in req.data) && !('unitPrice' in req.data)) return;
@@ -52,7 +49,6 @@ export default class PurchaseRequestService extends cds.ApplicationService {
         if (req.event !== 'CREATE' && (quantity === undefined || unitPrice === undefined)) {
             // req.subject: the addressed row (draft or active)
             const stored = await SELECT.one.from(req.subject).columns('quantity', 'unitPrice');
-            // ??= assigns only if the left side is null or undefined
             quantity ??= stored?.quantity;
             unitPrice ??= stored?.unitPrice;
         }
@@ -84,7 +80,6 @@ export default class PurchaseRequestService extends cds.ApplicationService {
     private assertOpen = async (req: cds.Request) => {
         const request = await SELECT.one.from(req.subject).columns('status_code');
 
-        // req.reject aborts the request immediately
         if (!request) {
             req.reject(404, 'REQUEST_NOT_FOUND');
         } else if (request.status_code !== 'OPEN') {
