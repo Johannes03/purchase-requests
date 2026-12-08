@@ -72,7 +72,7 @@ npm test
 | Setup, Datenmodell, Beispieldaten | 30 min |
 | Service und Geschäftslogik | 40 min |
 | Fiori-App und Annotationen | 45 min |
-| Übersetzung, UI-Feinschliff | 25 min |
+| Übersetzung, UI-Feinschliff | 30 min |
 | Tests | 20 min |
 | README | 20 min |
-| **Gesamt** | **~3 h 30 min** |
+| **Gesamt** | **~3 h 35 min** |
