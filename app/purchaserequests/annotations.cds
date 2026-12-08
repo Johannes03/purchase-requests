@@ -20,6 +20,31 @@ annotate service.PurchaseRequests with @(
         },
     },
 
+    // Object page header: key figures next to the title
+    UI.HeaderFacets              : [
+        {
+            $Type : 'UI.ReferenceFacet',
+            ID    : 'StatusFacet',
+            Target: '@UI.DataPoint#status',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            ID    : 'TotalAmountFacet',
+            Target: '@UI.DataPoint#totalAmount',
+        },
+    ],
+    UI.DataPoint #status         : {
+        $Type      : 'UI.DataPointType',
+        Value      : status_code,
+        Title      : '{i18n>Status}',
+        Criticality: status.criticality,
+    },
+    UI.DataPoint #totalAmount    : {
+        $Type: 'UI.DataPointType',
+        Value: totalAmount,
+        Title: '{i18n>TotalAmount}',
+    },
+
     // Hide Edit/Delete for final statuses (backend also rejects them, see assertOpen)
     UI.UpdateHidden              : ($self.status.code <> 'OPEN'),
     UI.DeleteHidden              : ($self.status.code <> 'OPEN'),
@@ -69,12 +94,12 @@ annotate service.PurchaseRequests with @(
         // Table toolbar buttons, enabled after selecting a row
         {
             $Type : 'UI.DataFieldForAction',
-            Action: 'PurchaseRequestService.approve',
+            Action: 'PurchaseRequestService.approveRequest',
             Label : '{i18n>Approve}',
         },
         {
             $Type : 'UI.DataFieldForAction',
-            Action: 'PurchaseRequestService.reject',
+            Action: 'PurchaseRequestService.rejectRequest',
             Label : '{i18n>Reject}',
         },
     ],
@@ -83,13 +108,13 @@ annotate service.PurchaseRequests with @(
     UI.Identification            : [
         {
             $Type      : 'UI.DataFieldForAction',
-            Action     : 'PurchaseRequestService.approve',
+            Action     : 'PurchaseRequestService.approveRequest',
             Label      : '{i18n>Approve}',
             Determining: true,
         },
         {
             $Type      : 'UI.DataFieldForAction',
-            Action     : 'PurchaseRequestService.reject',
+            Action     : 'PurchaseRequestService.rejectRequest',
             Label      : '{i18n>Reject}',
             Determining: true,
         },
@@ -163,24 +188,24 @@ annotate service.PurchaseRequests with @(
     // Side effects: reload status after the action (CAP ignores $expand in action responses)
     // OperationAvailable: enabled only for OPEN requests and not in edit mode (draft)
     // $edmJson needed because IsActiveEntity is added by draft and unknown to the CDS compiler
-    approve @Common.SideEffects     : {
-                TargetProperties: ['in/status_code'],
-                TargetEntities  : ['in/status'],
-            }
-            @Core.OperationAvailable: {$edmJson: {$And: [
-                {$Eq: [{$Path: 'in/status_code'}, 'OPEN']},
-                {$Path: 'in/IsActiveEntity'},
-            ]}};
-    reject  @Common.SideEffects     : {
-                TargetProperties: ['in/status_code'],
-                TargetEntities  : ['in/status'],
-            }
-            @Core.OperationAvailable: {$edmJson: {$And: [
-                {$Eq: [{$Path: 'in/status_code'}, 'OPEN']},
-                {$Path: 'in/IsActiveEntity'},
-            ]}}
-            // Final and not reversible: ask for confirmation first
-            @Common.IsActionCritical: true;
+    approveRequest @Common.SideEffects     : {
+                       TargetProperties: ['in/status_code'],
+                       TargetEntities  : ['in/status'],
+                   }
+                   @Core.OperationAvailable: {$edmJson: {$And: [
+                       {$Eq: [{$Path: 'in/status_code'}, 'OPEN']},
+                       {$Path: 'in/IsActiveEntity'},
+                   ]}};
+    rejectRequest  @Common.SideEffects     : {
+                       TargetProperties: ['in/status_code'],
+                       TargetEntities  : ['in/status'],
+                   }
+                   @Core.OperationAvailable: {$edmJson: {$And: [
+                       {$Eq: [{$Path: 'in/status_code'}, 'OPEN']},
+                       {$Path: 'in/IsActiveEntity'},
+                   ]}}
+                   // Final and not reversible: ask for confirmation first
+                   @Common.IsActionCritical: true;
 };
 
 // Service level: case-insensitive filtering in the filter bar

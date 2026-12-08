@@ -26,8 +26,8 @@ export default class PurchaseRequestService extends cds.ApplicationService {
         this.before(['CREATE', 'UPDATE'], PurchaseRequests, this.validateRequest);
 
         // Bound actions
-        this.on(PurchaseRequest.actions.approve, this.onApprove);
-        this.on(PurchaseRequest.actions.reject, this.onReject);
+        this.on(PurchaseRequest.actions.approveRequest, this.onApprove);
+        this.on(PurchaseRequest.actions.rejectRequest, this.onReject);
 
         return super.init();
     }

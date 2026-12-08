@@ -25,12 +25,12 @@ const failed = (request: Promise<unknown>) => request.then(
 describe('Purchase requests', () => {
 
   it('approves an OPEN request', async () => {
-    const { data } = await POST(`${active(OPEN_1)}/approve`, {});
+    const { data } = await POST(`${active(OPEN_1)}/approveRequest`, {});
     assert.equal(data.status_code, 'APPROVED');
   });
 
   it('rejects approving a request that is already APPROVED (409)', async () => {
-    const response = await failed(POST(`${active(APPROVED)}/approve`, {}));
+    const response = await failed(POST(`${active(APPROVED)}/approveRequest`, {}));
     assert.equal(response.status, 409);
     assert.equal(response.data.error.code, 'REQUEST_NOT_OPEN');
   });
@@ -65,7 +65,7 @@ describe('Purchase requests', () => {
 
   it('rejects approving a request while it is being edited (409)', async () => {
     await POST(`${active(OPEN_2)}/draftEdit`, { PreserveChanges: true });
-    const response = await failed(POST(`${active(OPEN_2)}/approve`, {}));
+    const response = await failed(POST(`${active(OPEN_2)}/approveRequest`, {}));
     assert.equal(response.status, 409);
     assert.equal(response.data.error.code, 'REQUEST_LOCKED');
 

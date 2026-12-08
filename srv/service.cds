@@ -7,8 +7,8 @@ service PurchaseRequestService {
     @odata.draft.enabled
     entity PurchaseRequests as projection on db.PurchaseRequests
         actions { // bound to one request, logic in service.ts
-            action approve() returns PurchaseRequests;
-            action reject()  returns PurchaseRequests;
+            action approveRequest() returns PurchaseRequests;
+            action rejectRequest()  returns PurchaseRequests;
         };
 
     // Status texts, read-only
