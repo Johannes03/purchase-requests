@@ -76,6 +76,10 @@ annotate service.PurchaseRequests with @(
         },
         {
             $Type: 'UI.DataField',
+            Value: createdAt, // label comes from @sap/cds/common (managed)
+        },
+        {
+            $Type: 'UI.DataField',
             Value: quantity,
         },
         {
@@ -135,6 +139,10 @@ annotate service.PurchaseRequests with @(
             {
                 $Type: 'UI.DataField',
                 Value: requestedBy,
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: createdAt,
             },
             {
                 $Type: 'UI.DataField',
