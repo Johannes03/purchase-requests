@@ -208,5 +208,12 @@ annotate service.PurchaseRequests with @(
                    @Common.IsActionCritical: true;
 };
 
+// Status code list: value help shows only the translated name, not the technical code
+annotate service.StatusCodes with {
+    code @title                 : '{i18n>Status}'
+         @Common.Text           : name
+         @Common.TextArrangement: #TextOnly;
+};
+
 // Service level: case-insensitive filtering in the filter bar
 annotate service with @Capabilities.FilterFunctions: ['tolower'];
