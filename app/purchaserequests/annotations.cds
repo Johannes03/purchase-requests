@@ -124,10 +124,6 @@ annotate service.PurchaseRequests with @(
                 Value: totalAmount,
             },
             {
-                $Type: 'UI.DataField',
-                Value: currency,
-            },
-            {
                 $Type      : 'UI.DataField',
                 Value      : status_code,
                 Criticality: status.criticality,
@@ -150,8 +146,11 @@ annotate service.PurchaseRequests with @(
                 @UI.MultiLineText; // multi-line input
     requestedBy @title: '{i18n>RequestedBy}';
     quantity    @title: '{i18n>Quantity}';
-    unitPrice   @title: '{i18n>UnitPrice}';
-    totalAmount @title: '{i18n>TotalAmount}';
+    // Amounts: shown with currency and formatted per locale
+    unitPrice   @title: '{i18n>UnitPrice}'
+                @Measures.ISOCurrency: currency;
+    totalAmount @title: '{i18n>TotalAmount}'
+                @Measures.ISOCurrency: currency;
     currency    @title: '{i18n>Currency}';
 
     // Status: show the name instead of the code, filter as dropdown
@@ -179,5 +178,10 @@ annotate service.PurchaseRequests with @(
             @Core.OperationAvailable: {$edmJson: {$And: [
                 {$Eq: [{$Path: 'in/status_code'}, 'OPEN']},
                 {$Path: 'in/IsActiveEntity'},
-            ]}};
+            ]}}
+            // Final and not reversible: ask for confirmation first
+            @Common.IsActionCritical: true;
 };
+
+// Service level: case-insensitive filtering in the filter bar
+annotate service with @Capabilities.FilterFunctions: ['tolower'];
