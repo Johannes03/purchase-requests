@@ -48,6 +48,14 @@ describe('Purchase requests', () => {
     assert.equal(response.data.error.code, 'QUANTITY_INVALID');
   });
 
+  it('ignores a status sent by the client on create', async () => {
+    const { data } = await POST(BASE, {
+      title: 'Test', requestedBy: 'Tester', quantity: 1, unitPrice: 10,
+      status_code: 'APPROVED', IsActiveEntity: true,
+    });
+    assert.equal(data.status_code, 'OPEN'); // @readonly: client value is discarded
+  });
+
   it('calculates the total while editing a draft', async () => {
     const { data: created } = await POST(BASE, {});           // new draft
     await PATCH(draft(created.ID), { unitPrice: 10.5 });
